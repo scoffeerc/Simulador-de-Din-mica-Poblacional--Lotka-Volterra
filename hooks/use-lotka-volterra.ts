@@ -123,13 +123,23 @@ export function useLotkaVolterra() {
     if (!isRunning || dataRef.current.length === 0) return
 
     let lastTime = 0
+    const FRAME_INTERVAL = 50 // 50ms entre frames para animación más visible
+    const POINTS_PER_FRAME = 3 // Agregar 3 puntos por frame
+    
     const animate = (timestamp: number) => {
-      if (timestamp - lastTime > 16) { // ~60fps
+      if (timestamp - lastTime > FRAME_INTERVAL) {
         setCurrentStep(prev => {
-          const next = prev + 1
-          if (next >= dataRef.current.length) {
+          const next = Math.min(prev + POINTS_PER_FRAME, dataRef.current.length - 1)
+          if (next >= dataRef.current.length - 1) {
             setIsRunning(false)
-            return prev
+            // Mostrar todos los datos al finalizar
+            const { equilibriumX, equilibriumY } = calculateEquilibrium(params)
+            setResult({
+              data: dataRef.current,
+              equilibriumX,
+              equilibriumY,
+            })
+            return dataRef.current.length - 1
           }
           
           const { equilibriumX, equilibriumY } = calculateEquilibrium(params)

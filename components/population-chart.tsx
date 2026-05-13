@@ -42,7 +42,7 @@ export function PopulationChart({ data }: PopulationChartProps) {
                   stroke="hsl(var(--muted-foreground))"
                   fontSize={12}
                   tickFormatter={(value) => value.toFixed(0)}
-                  label={{ value: "Tiempo (t)", position: "bottom", offset: -5, fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                  label={{ value: "Tiempo (años)", position: "bottom", offset: -5, fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
                 />
                 <YAxis
                   stroke="hsl(var(--muted-foreground))"
@@ -56,7 +56,7 @@ export function PopulationChart({ data }: PopulationChartProps) {
                     borderRadius: "var(--radius)",
                     color: "hsl(var(--foreground))",
                   }}
-                  labelFormatter={(label) => `t = ${Number(label).toFixed(1)}`}
+                  labelFormatter={(label) => `Año ${Number(label).toFixed(1)}`}
                   formatter={(value: number, name: string) => [
                     value.toFixed(2),
                     name === "x" ? "Presas (x)" : "Depredadores (y)",
@@ -70,18 +70,20 @@ export function PopulationChart({ data }: PopulationChartProps) {
                 <Line
                   type="monotone"
                   dataKey="x"
-                  stroke="hsl(var(--chart-1))"
-                  strokeWidth={2}
+                  stroke="#22c55e"
+                  strokeWidth={3}
                   dot={false}
                   name="x"
+                  isAnimationActive={false}
                 />
                 <Line
                   type="monotone"
                   dataKey="y"
-                  stroke="hsl(var(--chart-2))"
-                  strokeWidth={2}
+                  stroke="#ef4444"
+                  strokeWidth={3}
                   dot={false}
                   name="y"
+                  isAnimationActive={false}
                 />
               </LineChart>
             </ResponsiveContainer>

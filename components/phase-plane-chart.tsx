@@ -106,9 +106,10 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
                 {/* Trayectoria */}
                 <Scatter
                   data={scatterData}
-                  line={{ stroke: "hsl(var(--chart-3))", strokeWidth: 2 }}
-                  fill="hsl(var(--chart-3))"
+                  line={{ stroke: "#f59e0b", strokeWidth: 2.5 }}
+                  fill="#f59e0b"
                   shape="circle"
+                  isAnimationActive={false}
                 />
               </ScatterChart>
             </ResponsiveContainer>
@@ -123,13 +124,13 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
         {data.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-4 justify-center text-sm">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-chart-3" />
+              <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#f59e0b" }} />
               <span className="text-muted-foreground">Trayectoria</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-chart-4 border-2 border-foreground" />
               <span className="text-muted-foreground">
-                Equilibrio ({equilibriumX.toFixed(1)}, {equilibriumY.toFixed(1)})
+                Equilibrio P2 = ({equilibriumX.toFixed(1)}, {equilibriumY.toFixed(1)})
               </span>
             </div>
           </div>
