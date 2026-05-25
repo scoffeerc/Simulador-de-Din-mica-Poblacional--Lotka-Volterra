@@ -40,7 +40,7 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-2">
               <Badge variant="secondary" className="bg-secondary text-secondary-foreground">
-                Grupo 2
+                Grupo 8
               </Badge>
               <Badge variant="outline" className="border-primary text-primary">
                 Análisis Matemático II
@@ -104,7 +104,7 @@ export default function Home() {
               Modelo Presa-Depredador de Lotka-Volterra
             </p>
             <p>
-              UTN FRBA - Análisis Matemático II | Grupo 2
+              UTN FRBA - Análisis Matemático II | Grupo 8
             </p>
             <p className="text-xs">
               Bibliografía: Boyce & DiPrima - Ecuaciones Diferenciales y Problemas con Valores en la Frontera
