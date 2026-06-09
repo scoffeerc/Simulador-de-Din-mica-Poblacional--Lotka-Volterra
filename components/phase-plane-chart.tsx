@@ -98,10 +98,15 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
                 
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "hsl(var(--card))",
+                    backgroundColor: "hsl(var(--card))", // Fondo de la tarjeta (oscuro o claro según tu app)
                     border: "1px solid hsl(var(--border))",
                     borderRadius: "var(--radius)",
-                    color: "hsl(var(--foreground))",
+                  }}
+                  itemStyle={{
+                    color: "#ffffff" // <- ESTO FUERZA A QUE EL TEXTO INTERNO ("Presas: X", "Depredadores: Y") SEA BLANCO
+                  }}
+                  labelStyle={{
+                    color: "#ffffff" // <- Por si Recharts añade alguna etiqueta de cabecera automática
                   }}
                   formatter={(value: number, name: string) => [
                     value.toFixed(2),
