@@ -32,8 +32,18 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
   const maxX = Math.max(...data.map(d => d.x), equilibriumX * 1.5, 1)
   const maxY = Math.max(...data.map(d => d.y), equilibriumY * 1.5, 1)
 
-  // CAMBIA ESTE VALOR POR EL COLOR QUE QUIERAS (puede ser Hex, RGB, o "hsl(var(--tu-variable))")
-  const axisColor = "white" // Un gris slate-500 suave. Puedes usar "hsl(var(--foreground))" si quieres que resalte más.
+  // --- CONFIGURACIÓN DE COLORES ---
+
+  // Color blanco para los ejes coordenados (como pediste anteriormente)
+  const WHITE_COLOR = "#ffffff"
+
+  // COLORES PARA LOS PUNTOS DE EQUILIBRIO - ¡CÁMBIALOS AQUÍ!
+  const COLOR_PUNTO_P2 = "#3b82f6"     // Un azul vibrante (p.ej. Tailwind blue-500)
+  const COLOR_PUNTO_ORIGEN = "#ef4444" // Un rojo vibrante (p.ej. Tailwind red-500)
+  
+  const COLOR_BORDE_PUNTO = "#ffffff"  // Borde blanco para que resalten
+
+  // --------------------------------
 
   return (
     <Card className="border-border bg-card">
@@ -57,15 +67,15 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
                 <XAxis
                   type="number"
                   dataKey="x"
-                  stroke={axisColor} // <- Cambia el color de la línea del eje X y los números
+                  stroke={WHITE_COLOR}
                   fontSize={12}
                   domain={[0, Math.ceil(maxX)]}
-                  tick={{ fill: axisColor }} // <- Asegura que los números del eje tengan el mismo color
+                  tick={{ fill: WHITE_COLOR }}
                   label={{ 
                     value: "Presas x(t)", 
                     position: "bottom", 
                     offset: -5, 
-                    fill: axisColor, // <- Cambia el color del texto de la etiqueta
+                    fill: WHITE_COLOR,
                     fontSize: 12 
                   }}
                 />
@@ -73,15 +83,15 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
                 <YAxis
                   type="number"
                   dataKey="y"
-                  stroke={axisColor} // <- Cambia el color de la línea del eje Y y los números
+                  stroke={WHITE_COLOR}
                   fontSize={12}
                   domain={[0, Math.ceil(maxY)]}
-                  tick={{ fill: axisColor }} // <- Asegura que los números del eje tengan el mismo color
+                  tick={{ fill: WHITE_COLOR }}
                   label={{ 
                     value: "Depredadores y(t)", 
                     angle: -90, 
                     position: "insideLeft", 
-                    fill: axisColor, // <- Cambia el color del texto de la etiqueta
+                    fill: WHITE_COLOR,
                     fontSize: 12 
                   }}
                 />
@@ -99,30 +109,44 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
                   ]}
                 />
                 
-                {/* Líneas de referencia para el punto de equilibrio */}
+                {/* --- LÍNEAS Y PUNTOS DE REFERENCIA --- */}
+
+                {/* Líneas de referencia para el punto de equilibrio P2 */}
                 <ReferenceLine
                   x={equilibriumX}
-                  stroke="hsl(var(--chart-4))"
+                  stroke={COLOR_PUNTO_P2} // Misma familia de color que el punto
                   strokeDasharray="5 5"
-                  strokeOpacity={0.6}
+                  strokeOpacity={0.5}
                 />
                 <ReferenceLine
                   y={equilibriumY}
-                  stroke="hsl(var(--chart-4))"
+                  stroke={COLOR_PUNTO_P2} // Misma familia de color que el punto
                   strokeDasharray="5 5"
-                  strokeOpacity={0.6}
+                  strokeOpacity={0.5}
                 />
                 
-                {/* Punto de equilibrio */}
+                {/* 1. Punto de equilibrio en el Origen (0,0) - AÑADIDO */}
+                <ReferenceDot
+                  x={0}
+                  y={0}
+                  r={6}
+                  fill={COLOR_PUNTO_ORIGEN}   // <- CAMBIO DE COLOR AQUÍ
+                  stroke={COLOR_BORDE_PUNTO} // <- Color del borde
+                  strokeWidth={2}
+                />
+
+                {/* 2. Punto de equilibrio P2 */}
                 <ReferenceDot
                   x={equilibriumX}
                   y={equilibriumY}
                   r={6}
-                  fill="hsl(var(--chart-4))"
-                  stroke="hsl(var(--foreground))"
+                  fill={COLOR_PUNTO_P2}       // <- CAMBIO DE COLOR AQUÍ
+                  stroke={COLOR_BORDE_PUNTO} // <- Color del borde
                   strokeWidth={2}
                 />
                 
+                {/* ------------------------------------- */}
+
                 {/* Trayectoria */}
                 <Scatter
                   data={scatterData}
@@ -140,15 +164,31 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
           )}
         </div>
         
-        {/* Legend */}
+        {/* Leyenda Actualizada */}
         {data.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-4 justify-center text-sm">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 rounded-full" style={{ backgroundColor: "#f59e0b" }} />
               <span className="text-muted-foreground">Trayectoria</span>
             </div>
+            
+            {/* Leyenda para Origen */}
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-chart-4 border-2 border-foreground" />
+              <div 
+                className="w-3 h-3 rounded-full border-2" 
+                style={{ backgroundColor: COLOR_PUNTO_ORIGEN, borderColor: COLOR_BORDE_PUNTO }} 
+              />
+              <span className="text-muted-foreground">
+                Equilibrio P1 (Origen) = (0.0, 0.0)
+              </span>
+            </div>
+
+            {/* Leyenda para P2 */}
+            <div className="flex items-center gap-2">
+              <div 
+                className="w-3 h-3 rounded-full border-2" 
+                style={{ backgroundColor: COLOR_PUNTO_P2, borderColor: COLOR_BORDE_PUNTO }} 
+              />
               <span className="text-muted-foreground">
                 Equilibrio P2 = ({equilibriumX.toFixed(1)}, {equilibriumY.toFixed(1)})
               </span>
