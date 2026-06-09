@@ -33,7 +33,7 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
   const maxY = Math.max(...data.map(d => d.y), equilibriumY * 1.5, 1)
 
   // CAMBIA ESTE VALOR POR EL COLOR QUE QUIERAS (puede ser Hex, RGB, o "hsl(var(--tu-variable))")
-  const axisColor = "#64748b" // Un gris slate-500 suave. Puedes usar "hsl(var(--foreground))" si quieres que resalte más.
+  const axisColor = "white" // Un gris slate-500 suave. Puedes usar "hsl(var(--foreground))" si quieres que resalte más.
 
   return (
     <Card className="border-border bg-card">
