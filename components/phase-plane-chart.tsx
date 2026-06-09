@@ -32,6 +32,9 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
   const maxX = Math.max(...data.map(d => d.x), equilibriumX * 1.5, 1)
   const maxY = Math.max(...data.map(d => d.y), equilibriumY * 1.5, 1)
 
+  // CAMBIA ESTE VALOR POR EL COLOR QUE QUIERAS (puede ser Hex, RGB, o "hsl(var(--tu-variable))")
+  const axisColor = "#64748b" // Un gris slate-500 suave. Puedes usar "hsl(var(--foreground))" si quieres que resalte más.
+
   return (
     <Card className="border-border bg-card">
       <CardHeader className="pb-2">
@@ -50,22 +53,39 @@ export function PhasePlaneChart({ data, equilibriumX, equilibriumY }: PhasePlane
                 margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.4} />
+                
                 <XAxis
                   type="number"
                   dataKey="x"
-                  stroke="hsl(var(--muted-foreground))"
+                  stroke={axisColor} // <- Cambia el color de la línea del eje X y los números
                   fontSize={12}
                   domain={[0, Math.ceil(maxX)]}
-                  label={{ value: "Presas x(t)", position: "bottom", offset: -5, fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                  tick={{ fill: axisColor }} // <- Asegura que los números del eje tengan el mismo color
+                  label={{ 
+                    value: "Presas x(t)", 
+                    position: "bottom", 
+                    offset: -5, 
+                    fill: axisColor, // <- Cambia el color del texto de la etiqueta
+                    fontSize: 12 
+                  }}
                 />
+                
                 <YAxis
                   type="number"
                   dataKey="y"
-                  stroke="hsl(var(--muted-foreground))"
+                  stroke={axisColor} // <- Cambia el color de la línea del eje Y y los números
                   fontSize={12}
                   domain={[0, Math.ceil(maxY)]}
-                  label={{ value: "Depredadores y(t)", angle: -90, position: "insideLeft", fill: "hsl(var(--muted-foreground))", fontSize: 12 }}
+                  tick={{ fill: axisColor }} // <- Asegura que los números del eje tengan el mismo color
+                  label={{ 
+                    value: "Depredadores y(t)", 
+                    angle: -90, 
+                    position: "insideLeft", 
+                    fill: axisColor, // <- Cambia el color del texto de la etiqueta
+                    fontSize: 12 
+                  }}
                 />
+                
                 <Tooltip
                   contentStyle={{
                     backgroundColor: "hsl(var(--card))",
